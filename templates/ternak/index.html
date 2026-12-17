@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Data Ternak | FARMORA{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h1>Data Ternak</h1><p>Daftar hewan ternak yang dikelola.</p></div>{% if session.get('role') == 'admin' %}<a class="button primary" href="{{ url_for('ternak_add') }}">+ Tambah Ternak</a>{% endif %}</div>
+<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Jenis</th><th>Umur</th><th>Kelamin</th><th>Berat</th><th>Status</th>{% if session.get('role') == 'admin' %}<th>Aksi</th>{% endif %}</tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.kode }}</td><td>{{ row.jenis }}</td><td>{{ row.umur or '-' }}</td><td>{{ row.jenis_kelamin or '-' }}</td><td>{{ row.berat }} kg</td><td><span class="pill">{{ row.status }}</span></td>{% if session.get('role') == 'admin' %}<td class="actions"><a href="{{ url_for('ternak_edit', item_id=row.id) }}">Edit</a><form method="post" action="{{ url_for('ternak_delete', item_id=row.id) }}" onsubmit="return confirm('Hapus data ini?')"><button class="link-danger">Hapus</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="7" class="empty">Belum ada data.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

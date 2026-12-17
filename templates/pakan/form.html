@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Form Pakan | FARMORA{% endblock %}
+{% block content %}
+<div class="form-card"><h1>{{ 'Edit' if row else 'Tambah' }} Pakan</h1><form method="post" class="form-stack">
+<label>Nama pakan<input name="nama" required value="{{ row.nama if row else '' }}" placeholder="Hijauan"></label>
+<label>Stok (kg)<input type="number" step="0.1" min="0" name="stok_kg" value="{{ row.stok_kg if row else '0' }}"></label>
+<label>Keterangan<textarea name="keterangan">{{ row.keterangan if row else '' }}</textarea></label>
+<div class="form-actions"><a class="button secondary" href="{{ url_for('pakan_index') }}">Batal</a><button class="button primary">Simpan</button></div>
+</form></div>
+{% endblock %}

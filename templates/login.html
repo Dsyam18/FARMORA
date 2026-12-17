@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login | FARMORA{% endblock %}
+{% block auth_content %}
+<div class="login-card">
+  <div class="brand-mark large">♧</div>
+  <h1>FARMORA</h1>
+  <p class="muted">Secure Livestock Management System</p>
+  <form method="post" class="form-stack">
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="button primary full" type="submit">Masuk</button>
+  </form>
+</div>
+{% endblock %}

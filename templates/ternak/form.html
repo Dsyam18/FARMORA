@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Form Ternak | FARMORA{% endblock %}
+{% block content %}
+<div class="form-card"><h1>{{ 'Edit' if row else 'Tambah' }} Ternak</h1>
+<form method="post" class="form-grid">
+<label>Kode ternak<input name="kode" required value="{{ row.kode if row else '' }}" placeholder="SAPI-001"></label>
+<label>Jenis ternak<input name="jenis" required value="{{ row.jenis if row else '' }}" placeholder="Sapi Limousin"></label>
+<label>Umur<input name="umur" value="{{ row.umur if row else '' }}" placeholder="2 tahun"></label>
+<label>Jenis kelamin<select name="jenis_kelamin"><option value="">Pilih</option>{% for v in ['Jantan','Betina'] %}<option {% if row and row.jenis_kelamin == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Berat (kg)<input type="number" step="0.1" min="0" name="berat" value="{{ row.berat if row else '0' }}"></label>
+<label>Status<select name="status">{% for v in ['Sehat','Sakit','Dalam Perawatan'] %}<option {% if row and row.status == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<div class="form-actions"><a class="button secondary" href="{{ url_for('ternak_index') }}">Batal</a><button class="button primary">Simpan</button></div>
+</form></div>
+{% endblock %}

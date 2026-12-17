@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Kesehatan Ternak | FARMORA{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h1>Kesehatan Ternak</h1><p>Riwayat pemeriksaan dan tindakan ternak.</p></div>{% if session.get('role') == 'admin' %}<a class="button primary" href="{{ url_for('kesehatan_add') }}">+ Catat Pemeriksaan</a>{% endif %}</div>
+<div class="table-wrap"><table><thead><tr><th>Kode Ternak</th><th>Tanggal</th><th>Keluhan</th><th>Tindakan</th><th>Status</th>{% if session.get('role') == 'admin' %}<th>Aksi</th>{% endif %}</tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.kode_ternak }}</td><td>{{ row.tanggal }}</td><td>{{ row.keluhan }}</td><td>{{ row.tindakan or '-' }}</td><td><span class="pill">{{ row.status }}</span></td>{% if session.get('role') == 'admin' %}<td class="actions"><a href="{{ url_for('kesehatan_edit', item_id=row.id) }}">Edit</a><form method="post" action="{{ url_for('kesehatan_delete', item_id=row.id) }}" onsubmit="return confirm('Hapus catatan ini?')"><button class="link-danger">Hapus</button></form></td>{% endif %}</tr>{% else %}<tr><td colspan="6" class="empty">Belum ada catatan kesehatan.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

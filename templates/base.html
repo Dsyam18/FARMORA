@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FARMORA{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">♧</span><span>FARMORA<small>Livestock Management</small></span></a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+      <a href="{{ url_for('ternak_index') }}">♧ <span>Data Ternak</span></a>
+      <a href="{{ url_for('pakan_index') }}">❖ <span>Manajemen Pakan</span></a>
+      <a href="{{ url_for('kesehatan_index') }}">♡ <span>Kesehatan</span></a>
+      {% if session.get('role') == 'admin' %}<a href="{{ url_for('users_index') }}">♙ <span>Pengguna</span></a>{% endif %}
+    </nav>
+    <form method="post" action="{{ url_for('logout') }}"><button class="logout">↪ Keluar</button></form>
+  </aside>
+  <main class="main">
+    <header class="topbar"><span>Farm Management System</span><span>{{ session.get('username') }} · {{ session.get('role')|capitalize }}</span></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+{% else %}
+<main class="auth-shell">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block auth_content %}{% endblock %}
+</main>
+{% endif %}
+</body>
+</html>

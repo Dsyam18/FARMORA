@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Form Kesehatan | FARMORA{% endblock %}
+{% block content %}
+<div class="form-card"><h1>{{ 'Edit' if row else 'Tambah' }} Catatan Kesehatan</h1>
+{% if not animals %}<p class="alert error">Tambahkan data ternak terlebih dahulu sebelum membuat catatan kesehatan.</p>{% endif %}
+<form method="post" class="form-stack">
+<label>Ternak<select name="ternak_id" required>{% for animal in animals %}<option value="{{ animal.id }}" {% if row and row.ternak_id == animal.id %}selected{% endif %}>{{ animal.kode }}</option>{% endfor %}</select></label>
+<label>Tanggal<input type="date" name="tanggal" required value="{{ row.tanggal if row else '' }}"></label>
+<label>Keluhan<input name="keluhan" required value="{{ row.keluhan if row else '' }}"></label>
+<label>Tindakan<textarea name="tindakan">{{ row.tindakan if row else '' }}</textarea></label>
+<label>Status<select name="status">{% for v in ['Sehat','Sakit','Dalam Perawatan'] %}<option {% if row and row.status == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<div class="form-actions"><a class="button secondary" href="{{ url_for('kesehatan_index') }}">Batal</a><button class="button primary" {% if not animals %}disabled{% endif %}>Simpan</button></div>
+</form></div>
+{% endblock %}

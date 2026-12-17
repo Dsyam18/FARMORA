@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Tambah Peternak | FARMORA{% endblock %}
+{% block content %}
+<div class="section-heading">
+  <div><h1>Tambah Akun Peternak</h1><p>Buatkan username dan password untuk pengguna baru.</p></div>
+  <a class="button secondary" href="{{ url_for('users_index') }}">Kembali</a>
+</div>
+<div class="form-card">
+  <form method="post" class="form-stack" autocomplete="off">
+    <label>Username
+      <input type="text" name="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9_.]+" value="{{ request.form.get('username', '') }}" placeholder="contoh: peternak01" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" minlength="8" placeholder="Minimal 8 karakter" required>
+    </label>
+    <label>Konfirmasi Password
+      <input type="password" name="password_confirm" minlength="8" placeholder="Ulangi password" required>
+    </label>
+    <p class="muted note">Akun yang dibuat dari halaman ini otomatis memiliki role Peternak, bukan Admin.</p>
+    <div class="form-actions">
+      <a class="button secondary" href="{{ url_for('users_index') }}">Batal</a>
+      <button class="button primary" type="submit">Buat Akun Peternak</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

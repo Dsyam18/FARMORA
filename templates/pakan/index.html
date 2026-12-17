@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Manajemen Pakan | FARMORA{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h1>Manajemen Pakan</h1><p>Kontrol jenis dan ketersediaan stok pakan.</p></div>{% if session.get('role') == 'admin' %}<a class="button primary" href="{{ url_for('pakan_add') }}">+ Tambah Pakan</a>{% endif %}</div>
+<div class="table-wrap"><table><thead><tr><th>Nama Pakan</th><th>Stok</th><th>Keterangan</th>{% if session.get('role') == 'admin' %}<th>Aksi</th>{% endif %}</tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.nama }}</td><td>{{ row.stok_kg }} kg</td><td>{{ row.keterangan or '-' }}</td>{% if session.get('role') == 'admin' %}<td class="actions"><a href="{{ url_for('pakan_edit', item_id=row.id) }}">Edit</a><form method="post" action="{{ url_for('pakan_delete', item_id=row.id) }}" onsubmit="return confirm('Hapus data ini?')"><button class="link-danger">Hapus</button></form></td>{% endif %}</tr>{% else %}<tr><td colspan="4" class="empty">Belum ada data pakan.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
